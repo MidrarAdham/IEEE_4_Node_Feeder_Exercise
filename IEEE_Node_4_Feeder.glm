@@ -19,7 +19,9 @@
 
 #set profiler=1
 module tape;
-module powerflow;
+module powerflow {
+	solver_method NR;
+};
 module generators;
 module residential {
 	implicit_enduses NONE;
@@ -33,9 +35,9 @@ class player {
 
 // Adjust the timezone to Portland, OR.
 clock {
-	timestamp '2025-09-01 00:00:00';
+	timezone PST8PDT;
+	starttime '2025-09-01 00:00:00';
 	stoptime '2025-09-01 23:59:00';
-	timezone PST8;
 }
 // IEEE 4 Node Feeder: Balanced step-down delta-delta
 
@@ -177,12 +179,6 @@ object node {
 	voltage_B -1200.889-2080.000j;
 	voltage_C -1200.889+2080.000j;
 	nominal_voltage 4160;
-}
-
-object player {
-	name demand;
-	property water_demand;
-	file water_draw.csv;
 }
 
 object transformer{
